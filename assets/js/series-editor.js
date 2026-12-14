@@ -35,6 +35,8 @@ const labelStyle = {
 
 const linkStyle = { marginRight: '10px' };
 
+const searchPerPage = 10;
+
 class SearchItem extends Component {
 	constructor( props ) {
 		super( props );
@@ -91,6 +93,7 @@ class Articles extends Component {
 			resultCount: 0,
 			searching: false,
 			term: '',
+			page: 1,
 		};
 	}
 
@@ -115,24 +118,26 @@ class Articles extends Component {
 		} );
 	}
 
-	search() {
+	search( page = 1 ) {
 		this.setState( {
 			loading: true,
 		}, () => {
 			apiFetch( {
-				path: `taro-series/v1/series/${ this.props.seriesId }?s=${ this.state.term }`,
+				path: `taro-series/v1/series/${ this.props.seriesId }?s=${ encodeURIComponent( this.state.term ) }&paged=${ page }&posts_per_page=${ searchPerPage }`,
 				method: 'get',
 			} ).then( ( res ) => {
 				this.setState( {
 					loading: false,
 					resultCount: res.total,
 					results: res.posts,
+					page,
 				} );
 			} ).catch( ( res ) => {
 				this.setState( {
 					loading: false,
 					results: [],
 					resultCount: 0,
+					page: 1,
 				}, () => {
 					message( res.message, 'error' );
 				} );
@@ -186,11 +191,13 @@ class Articles extends Component {
 			results: [],
 			resultCount: 0,
 			term: '',
+			page: 1,
 		} );
 	}
 
 	render() {
-		const { searching, loading, posts, results, term, resultCount } = this.state;
+		const { searching, loading, posts, results, term, resultCount, page } = this.state;
+		const totalPages = Math.max( 1, Math.ceil( resultCount / searchPerPage ) );
 		return (
 			<>
 				{ loading && (
@@ -250,6 +257,17 @@ class Articles extends Component {
 										);
 									} ) }
 								</ol>
+								{ 1 < totalPages && (
+									<p style={ { display: 'flex', alignItems: 'center', justifyContent: 'space-between' } }>
+										<Button isDefault isSmall disabled={ loading || 1 >= page } onClick={ () => this.search( page - 1 ) }>
+											{ __( 'Previous', 'taro-series' ) }
+										</Button>
+										<span>{ /* translators: %1$d is current page, %2$d is total pages. */ sprintf( __( 'Page %1$d of %2$d', 'taro-series' ), page, totalPages ) }</span>
+										<Button isDefault isSmall disabled={ loading || totalPages <= page } onClick={ () => this.search( page + 1 ) }>
+											{ __( 'Next', 'taro-series' ) }
+										</Button>
+									</p>
+								) }
 							</>
 						) : (
 							<p className="description">
