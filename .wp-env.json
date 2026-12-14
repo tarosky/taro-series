@@ -3,6 +3,7 @@
 	"themes": [
 		"https://downloads.wordpress.org/theme/twentytwenty.latest-stable.zip"
 	],
+	"autoPort": true,
 	"config": {
 		"WP_DEBUG": true,
 		"SCRIPT_DEBUG": true,
