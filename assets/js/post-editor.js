@@ -174,15 +174,15 @@ class SeriesChooser extends Component {
 				} );
 			} );
 			result.push(
-				<RadioControl label={ __( 'Select Series assigned to', 'taro-series' ) } selected={ currentValue } onChange={ onChange } options={ options } />
+				<RadioControl label={ __( 'Select Series assigned to', 'taro-series' ) } selected={ currentValue } onChange={ onChange } options={ options } />,
 			);
 		} else if ( loading ) {
 			result.push(
-				<p className="description">{ __( 'Loading…', 'taro-series' ) }</p>
+				<p className="description">{ __( 'Loading…', 'taro-series' ) }</p>,
 			);
 		} else {
 			result.push(
-				<p className="description">{ __( 'No series found matches criteria.', 'taro-series' ) }</p>
+				<p className="description">{ __( 'No series found matches criteria.', 'taro-series' ) }</p>,
 			);
 		}
 		result.push(
@@ -192,7 +192,7 @@ class SeriesChooser extends Component {
 				<Button isSmall isDefault onClick={ () => {
 					this.fetch();
 				} }>{ __( 'Filter', 'taro-series' ) }</Button>
-			</>
+			</>,
 		);
 		return result;
 	}
