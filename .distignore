@@ -1,6 +1,6 @@
 .browserslistrc
 .editorconfig
-.eslintrc
+eslint.config.cjs
 .distignore
 .git
 .github
