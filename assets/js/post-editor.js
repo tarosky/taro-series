@@ -6,7 +6,7 @@
  * @deps wp-element, wp-components, wp-api-fetch, wp-i18n
  */
 
-const { Component, render } = wp.element;
+const { Component, createRoot } = wp.element;
 const { Spinner, RadioControl, TextControl, Button } = wp.components;
 const { __ } = wp.i18n;
 const { apiFetch } = wp;
@@ -154,10 +154,7 @@ class SeriesChooser extends Component {
 	render() {
 		const { onChange } = this.props;
 		const { loading, posts, s } = this.state;
-		const result = [];
-		if ( loading ) {
-			result.push( <Spinner /> );
-		}
+		let list;
 		if ( posts.length ) {
 			const currentValue = this.calculate( posts );
 			const options = [];
@@ -173,28 +170,23 @@ class SeriesChooser extends Component {
 					label: p.title,
 				} );
 			} );
-			result.push(
-				<RadioControl label={ __( 'Select Series assigned to', 'taro-series' ) } selected={ currentValue } onChange={ onChange } options={ options } />,
-			);
+			list = <RadioControl label={ __( 'Select Series assigned to', 'taro-series' ) } selected={ currentValue } onChange={ onChange } options={ options } />;
 		} else if ( loading ) {
-			result.push(
-				<p className="description">{ __( 'Loading…', 'taro-series' ) }</p>,
-			);
+			list = <p className="description">{ __( 'Loading…', 'taro-series' ) }</p>;
 		} else {
-			result.push(
-				<p className="description">{ __( 'No series found matches criteria.', 'taro-series' ) }</p>,
-			);
+			list = <p className="description">{ __( 'No series found matches criteria.', 'taro-series' ) }</p>;
 		}
-		result.push(
+		return (
 			<>
+				{ loading && <Spinner /> }
+				{ list }
 				<hr />
-				<TextControl label={ __( 'Search Series', 'taro-series' ) } value={ s } onChange={ ( newS ) => this.setState( { s: newS } ) } />
-				<Button isSmall variant="secondary" onClick={ () => {
+				<TextControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Search Series', 'taro-series' ) } value={ s } onChange={ ( newS ) => this.setState( { s: newS } ) } />
+				<Button style={ { marginTop: '8px' } } isSmall variant="secondary" onClick={ () => {
 					this.fetch();
 				} }>{ __( 'Filter', 'taro-series' ) }</Button>
-			</>,
+			</>
 		);
-		return result;
 	}
 }
 
@@ -227,5 +219,5 @@ class SeriesSelector extends Component {
 // If meta box exists.
 const metaBox = document.getElementById( 'taro-series-selector' );
 if ( metaBox ) {
-	render( <SeriesSelector postId={ metaBox.dataset.postId } postType={ metaBox.dataset.postType } />, metaBox );
+	createRoot( metaBox ).render( <SeriesSelector postId={ metaBox.dataset.postId } postType={ metaBox.dataset.postType } /> );
 }
