@@ -6,7 +6,7 @@
  * @deps wp-element, wp-components, wp-api-fetch, wp-i18n, wp-data
  */
 
-const { Component, render } = wp.element;
+const { Component, createRoot } = wp.element;
 const { __, sprintf } = wp.i18n;
 const { Spinner, Button, Modal, TextControl } = wp.components;
 const { apiFetch } = wp;
@@ -243,8 +243,8 @@ class Articles extends Component {
 
 				{ searching && (
 					<Modal title={ __( 'Add Article', 'taro-series' ) } onRequestClose={ () => this.finishSearch() }>
-						<TextControl value={ term } onChange={ ( newTerm ) => this.setState( { term: newTerm } ) } placeholder={ __( 'Type and search.', 'taro-series' ) } />
-						<Button variant="secondary" onClick={ () => this.search() }>{ __( 'Search', 'taro-series' ) }</Button>
+						<TextControl __next40pxDefaultSize __nextHasNoMarginBottom value={ term } onChange={ ( newTerm ) => this.setState( { term: newTerm } ) } placeholder={ __( 'Type and search.', 'taro-series' ) } />
+						<Button style={ { marginTop: '8px' } } variant="secondary" onClick={ () => this.search() }>{ __( 'Search', 'taro-series' ) }</Button>
 						<hr style={ { margin: '10px 0' } } />
 						{ loading && <Spinner /> }
 						{ ( 0 < results.length ) ? (
@@ -283,5 +283,5 @@ class Articles extends Component {
 
 const wrapper = document.getElementById( 'series-articles' );
 if ( wrapper ) {
-	render( <Articles seriesId={ wrapper.dataset.postId } />, wrapper );
+	createRoot( wrapper ).render( <Articles seriesId={ wrapper.dataset.postId } /> );
 }
