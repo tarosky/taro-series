@@ -70,7 +70,7 @@ class SearchItem extends Component {
 		const { post } = this.props;
 		return (
 			<li className="clearfix" style={ { borderBottom: '1px solid #eee', padding: '10px' } }>
-				<Button style={ { float: 'right' } } isDefault isSmall isBusy={ loading } onClick={ () => {
+				<Button style={ { float: 'right' } } variant="secondary" isSmall isBusy={ loading } onClick={ () => {
 					this.add( post );
 				} }>{ __( 'Add', 'taro-series' ) }</Button>
 				<p>
@@ -237,14 +237,14 @@ class Articles extends Component {
 						<hr style={ { margin: '10px 0' } } />
 					</>
 				) }
-				<Button isDefault isBusy={ searching } onClick={ () => {
+				<Button variant="secondary" isBusy={ searching } onClick={ () => {
 					this.setState( { searching: true } );
 				} }>{ __( 'Add New Article', 'taro-series' ) }</Button>
 
 				{ searching && (
 					<Modal title={ __( 'Add Article', 'taro-series' ) } onRequestClose={ () => this.finishSearch() }>
 						<TextControl value={ term } onChange={ ( newTerm ) => this.setState( { term: newTerm } ) } placeholder={ __( 'Type and search.', 'taro-series' ) } />
-						<Button isDefault onClick={ () => this.search() }>{ __( 'Search', 'taro-series' ) }</Button>
+						<Button variant="secondary" onClick={ () => this.search() }>{ __( 'Search', 'taro-series' ) }</Button>
 						<hr style={ { margin: '10px 0' } } />
 						{ loading && <Spinner /> }
 						{ ( 0 < results.length ) ? (
@@ -259,11 +259,11 @@ class Articles extends Component {
 								</ol>
 								{ 1 < totalPages && (
 									<p style={ { display: 'flex', alignItems: 'center', justifyContent: 'space-between' } }>
-										<Button isDefault isSmall disabled={ loading || 1 >= page } onClick={ () => this.search( page - 1 ) }>
+										<Button variant="secondary" isSmall disabled={ loading || 1 >= page } onClick={ () => this.search( page - 1 ) }>
 											{ __( 'Previous', 'taro-series' ) }
 										</Button>
 										<span>{ /* translators: %1$d is current page, %2$d is total pages. */ sprintf( __( 'Page %1$d of %2$d', 'taro-series' ), page, totalPages ) }</span>
-										<Button isDefault isSmall disabled={ loading || totalPages <= page } onClick={ () => this.search( page + 1 ) }>
+										<Button variant="secondary" isSmall disabled={ loading || totalPages <= page } onClick={ () => this.search( page + 1 ) }>
 											{ __( 'Next', 'taro-series' ) }
 										</Button>
 									</p>

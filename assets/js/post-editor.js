@@ -189,7 +189,7 @@ class SeriesChooser extends Component {
 			<>
 				<hr />
 				<TextControl label={ __( 'Search Series', 'taro-series' ) } value={ s } onChange={ ( newS ) => this.setState( { s: newS } ) } />
-				<Button isSmall isDefault onClick={ () => {
+				<Button isSmall variant="secondary" onClick={ () => {
 					this.fetch();
 				} }>{ __( 'Filter', 'taro-series' ) }</Button>
 			</>,
