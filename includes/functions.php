@@ -61,6 +61,7 @@ function taro_series_parent_post_type_args() {
 		'label'           => __( 'Series', 'taro-series' ),
 		// Do not set "name" here. It takes precedence over "label" and breaks sites filtering "label".
 		'labels'          => [
+			'add_new'                  => __( 'Add Series', 'taro-series' ),
 			'add_new_item'             => __( 'Add Series', 'taro-series' ),
 			'edit_item'                => __( 'Edit Series', 'taro-series' ),
 			'new_item'                 => __( 'New Series', 'taro-series' ),

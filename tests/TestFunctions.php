@@ -26,6 +26,7 @@ class TestFunctions extends SeriesTestCase {
 		$labels = get_post_type_object( 'series' )->labels;
 		$this->assertSame( 'Series', $labels->name );
 		$this->assertSame( 'Series', $labels->menu_name );
+		$this->assertSame( 'Add Series', $labels->add_new );
 		$this->assertSame( 'Add Series', $labels->add_new_item );
 		$this->assertSame( 'Edit Series', $labels->edit_item );
 		$this->assertSame( 'No series found.', $labels->not_found );
