@@ -20,6 +20,38 @@ class TestFunctions extends SeriesTestCase {
 	}
 
 	/**
+	 * Labels of series should not fall back to those of posts.
+	 */
+	public function test_parent_post_type_labels() {
+		$labels = get_post_type_object( 'series' )->labels;
+		$this->assertSame( 'Series', $labels->name );
+		$this->assertSame( 'Series', $labels->menu_name );
+		$this->assertSame( 'Add Series', $labels->add_new );
+		$this->assertSame( 'Add Series', $labels->add_new_item );
+		$this->assertSame( 'Edit Series', $labels->edit_item );
+		$this->assertSame( 'No series found.', $labels->not_found );
+		$this->assertSame( 'Series published.', $labels->item_published );
+		foreach ( (array) $labels as $key => $label ) {
+			$this->assertStringNotContainsStringIgnoringCase( 'post', (string) $label, sprintf( 'Label "%s" should be for series.', $key ) );
+		}
+	}
+
+	/**
+	 * Name of series can be changed only with "label".
+	 */
+	public function test_parent_post_type_label_filter() {
+		$filter = function ( $args ) {
+			$args['label'] = 'Novels';
+			return $args;
+		};
+		add_filter( 'taro_series_parent_post_type_args', $filter );
+		$post_type = new WP_Post_Type( 'series', taro_series_parent_post_type_args() );
+		remove_filter( 'taro_series_parent_post_type_args', $filter );
+		$this->assertSame( 'Novels', $post_type->labels->name );
+		$this->assertSame( 'Novels', $post_type->labels->menu_name );
+	}
+
+	/**
 	 * Post types are taken from option and can be filtered.
 	 */
 	public function test_post_types() {
