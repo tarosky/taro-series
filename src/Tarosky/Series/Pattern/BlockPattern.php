@@ -29,6 +29,7 @@ abstract class BlockPattern extends Singleton {
 	 */
 	protected function arguments() {
 		$args = [
+			'api_version'   => 3,
 			'editor_script' => $this->editor_script(),
 		];
 		foreach ( [ 'script', 'style', 'editor_style' ] as $key ) {
