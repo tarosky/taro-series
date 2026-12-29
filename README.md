@@ -2,7 +2,7 @@
 
 Tags: series, posts, news  
 Contributors: tarosky, Takahashi_Fumiki  
-Tested up to: 6.8  
+Tested up to: 7.2  
 Stable Tag: nightly  
 License: GPLv3 or later  
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
@@ -72,6 +72,16 @@ Please create new ticket on support forum.
 Create a new [issue](https://github.com/tarosky/taro-series/issues) or send [pull requests](https://github.com/tarosky/taro-series/pulls).
 
 ## Changelog
+
+### 2.2.0
+
+* Add pagination to the article search in the series editor.
+* Fix article search failing with terms that contain special characters such as `&` or `#`.
+* Fix a SQL error on MySQL when sorting by `series-updated`, which left the `[taro_series]` shortcode empty.
+* Use series-specific labels instead of post labels in the admin screen.
+* Update the Series TOC block to API version 3.
+* Replace deprecated React and component APIs in the editor.
+* Tested up to WordPress 7.2.
 
 ### 2.1.0
 
